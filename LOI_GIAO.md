@@ -65,9 +65,29 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Bổ sung lệnh due [<ngày>] để xem các công việc chưa hoàn thành có hạn đến hoặc quá ngày được chọn.
+
+Bối cảnh: Bước 1 đã bổ sung add có hạn, kiểm tra ngày và lưu trường due. Bước 2 đã bổ sung list hiển thị hạn và giữ tương thích dữ liệu cũ. Đọc HOP_DONG_V2.md và nhóm kiểm tra bước 3 trong kiem_tra.js.
+
+Ràng buộc:
+- Chỉ sửa todo.js, không sửa bộ kiểm tra hoặc thêm tệp.
+- Tái sử dụng logic kiểm tra ngày đã triển khai ở bước 1 nếu phù hợp.
+- Ngày phải đúng định dạng YYYY-MM-DD và tồn tại trên lịch.
+- Nếu không truyền ngày, sử dụng ngày hôm nay theo giờ địa phương của máy.
+- Chỉ lấy việc chưa hoàn thành, có hạn và hạn nhỏ hơn hoặc bằng ngày được chọn.
+- Sắp xếp theo hạn tăng dần; nếu cùng hạn thì ID nhỏ đứng trước.
+- Việc có hạn nhỏ hơn ngày được chọn phải thêm ", quá hạn" trước dấu đóng ngoặc.
+- Việc có hạn bằng ngày được chọn không được đánh dấu quá hạn.
+- Không có việc phù hợp thì in Không có việc đến hạn. và thoát mã 0.
+- Ngày không hợp lệ phải báo một dòng lý do và thoát mã 1.
+- Lệnh due chỉ đọc, không được thay đổi todos.json.
+- Giữ nguyên các chức năng đã triển khai, không tự commit Git.
+
 Tiêu chí hoàn thành:
-- ...
+- Chạy `node todo.js due 2026-12-20` trên dữ liệu có hạn 2026-12-18, 2026-12-20 và 2026-12-30: chỉ hiện hai việc đầu, việc hạn 18 được đánh dấu quá hạn.
+- Chạy `node todo.js due 2026-12-31` trên dữ liệu có việc cùng hạn, việc đã xong và việc không hạn: sắp xếp theo hạn rồi ID, loại việc đã xong và việc không hạn.
+- Chạy `node todo.js due 2026-12-01` khi không có việc phù hợp: in Không có việc đến hạn. và thoát mã 0.
+- Chạy `node todo.js due` không có tham số: dùng ngày hôm nay theo giờ địa phương và không đánh dấu quá hạn cho việc có hạn đúng hôm nay.
+- Chạy `node todo.js due 2026-02-30` và `node todo.js due abc`: mỗi lệnh báo một dòng lý do và thoát mã 1.
+- Chạy `node todo.js due 2026-12-31` rồi so nội dung todos.json trước và sau: dữ liệu phải giống hoàn toàn.
 ```

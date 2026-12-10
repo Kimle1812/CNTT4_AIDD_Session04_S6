@@ -19,6 +19,21 @@ function fail(message) {
   process.exit(1);
 }
 
+function dateError(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return 'format';
+  const [year, month, day] = value.split('-').map(Number);
+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) return 'calendar';
+  return null;
+}
+
+function localDate() {
+  const now = new Date();
+  const twoDigits = value => String(value).padStart(2, '0');
+  return `${String(now.getFullYear()).padStart(4, '0')}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
+}
+
 function add(args) {
   const dueIndex = args.indexOf('--han');
   let title;
@@ -30,13 +45,11 @@ function add(args) {
     title = args.slice(0, dueIndex).join(' ').trim();
     due = args[dueIndex + 1];
     if (!due) fail('Thiếu ngày sau --han.');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+    const invalidDate = dateError(due);
+    if (invalidDate === 'format') {
       fail(`Ngày không đúng định dạng YYYY-MM-DD: "${due}".`);
     }
-    const [year, month, day] = due.split('-').map(Number);
-    const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-    const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) {
+    if (invalidDate === 'calendar') {
       fail(`Ngày không tồn tại: "${due}".`);
     }
   } else {
@@ -59,7 +72,8 @@ function list() {
     return;
   }
   for (const t of [...data.tasks].sort((a, b) => a.id - b.id)) {
-    console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`);
+    const due = t.due === undefined ? '' : ` (hạn ${t.due})`;
+    console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${due}`);
   }
 }
 
@@ -74,9 +88,27 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function due(args) {
+  if (args.length > 1) fail('Cách dùng: node todo.js due [<ngày>]');
+  const date = args.length === 0 ? localDate() : args[0];
+  if (dateError(date)) fail(`Ngày không hợp lệ: "${date}".`);
+
+  const tasks = load().tasks
+    .filter(task => !task.done && typeof task.due === 'string' && task.due <= date)
+    .sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id);
+  if (tasks.length === 0) {
+    console.log('Không có việc đến hạn.');
+    return;
+  }
+  for (const task of tasks) {
+    const overdue = task.due < date ? ', quá hạn' : '';
+    console.log(`#${task.id} [ ] ${task.title} (hạn ${task.due}${overdue})`);
+  }
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, due };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | due [<ngày>]');
 }
 commands[command](args);
