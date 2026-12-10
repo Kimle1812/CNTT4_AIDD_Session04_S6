@@ -60,6 +60,7 @@ Số lượt gửi cho agent: 0 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 | Diff | `git status --short`; `git diff --stat -- todo.js LOI_GIAO.md` | Chỉ các tệp trong phạm vi được sửa: `todo.js`, `LOI_GIAO.md`, `NHAT_KY.md`; phần mã và khung có 64 dòng thêm, 12 dòng xóa. Không commit. |
 | Chạy thật trong thư mục tạm | Thêm 5 việc có hạn, `node todo.js done 8`, `node todo.js due 2026-12-20` | In đúng `#4`, `#6`, `#5`; hai hạn 2026-12-18 được đánh dấu quá hạn, hạn 2026-12-20 không bị đánh dấu. |
 | Lỗi, không có kết quả và tính chỉ đọc | `node todo.js due 2026-12-01`; `node todo.js due 2026-02-30`; `node todo.js due abc`; so SHA-256 trước/sau lệnh due | Không có việc phù hợp in `Không có việc đến hạn.` và mã 0; hai ngày sai mỗi lệnh một dòng lỗi, mã 1; SHA-256 trước/sau giống nhau. |
+| Thử phá ngoài bộ kiểm tra | `add --han` với 2028-02-29, 2027-02-29, không có tên, và 2026-00-15; chạy bằng `spawnSync` trên bản sao tạm | Năm nhuận được nhận (mã 0); ba trường hợp lỗi mỗi trường hợp stderr đúng một dòng, mã 1, và dữ liệu giữ nguyên. |
 | Bản lưu | Kiểm tra `../ban_luu_b3.txt` và `../ban_sau_b3.txt` | Không có hai tệp bản lưu này nên không chạy được phép so sánh no-index. Không tạo bản lưu mới; dữ liệu thật không bị thay đổi. |
 
 | Điều thấy | Quyết định | Vì sao |
