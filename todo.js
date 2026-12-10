@@ -20,14 +20,36 @@ function fail(message) {
 }
 
 function add(args) {
-  const title = args.join(' ').trim();
+  const dueIndex = args.indexOf('--han');
+  let title;
+  let due;
+  if (dueIndex !== -1) {
+    if (dueIndex !== args.length - 2) {
+      fail('Tham số --han và ngày phải nằm ở cuối lệnh.');
+    }
+    title = args.slice(0, dueIndex).join(' ').trim();
+    due = args[dueIndex + 1];
+    if (!due) fail('Thiếu ngày sau --han.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+      fail(`Ngày không đúng định dạng YYYY-MM-DD: "${due}".`);
+    }
+    const [year, month, day] = due.split('-').map(Number);
+    const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) {
+      fail(`Ngày không tồn tại: "${due}".`);
+    }
+  } else {
+    title = args.join(' ').trim();
+  }
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due !== undefined) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  console.log(`Đã thêm #${task.id}: ${task.title}${due === undefined ? '' : ` (hạn ${due})`}`);
 }
 
 function list() {

@@ -8,20 +8,26 @@ Mỗi bước điền một khối. Cột "Quyết định" chỉ ghi Giữ, S�
 
 ## Bước 1: add có hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning, duyệt từng lệnh và từng thay đổi tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 1` | .../... đạt; hỏng (nếu có): ... |
-| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: ... |
-| Chạy thật | ... | ... |
+| Bộ kiểm tra | `node kiem_tra.js 1` | .../10 đạt |
+| Diff | `git status --short`, `git diff --stat` | ... |
+| Chạy thật | `node todo.js add "Nộp báo cáo" --han 2026-12-20` | ... |
+| Chạy thật | `node todo.js add A --han 2026-02-30` | ... |
 | Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | ... |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Xử lý tham số --han | ... | ... |
+| Kiểm tra ngày hợp lệ | ... | ... |
+| Bảo toàn dữ liệu cũ | ... | ... |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: ...
+Số lần quay lui: ...
+Bộ kiểm tra ngay khi agent báo xong: .../10
+Sau khi xử lý: .../10
 
 ## Bước 2: list hiện hạn
 
