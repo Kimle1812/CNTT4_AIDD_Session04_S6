@@ -37,13 +37,30 @@ Tiêu chí hoàn thành:
 
 ## Bước 2
 
+
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh list để hiển thị hạn của công việc nếu công việc có trường due.
+
+Bối cảnh: Bước 1 đã bổ sung add có --han, kiểm tra ngày và lưu trường due trong todos.json. Các việc không có hạn và dữ liệu cũ không có trường due. Đọc HOP_DONG_V2.md và nhóm kiểm tra bước 2 trong kiem_tra.js.
+
+Ràng buộc:
+- Chỉ sửa todo.js, không sửa bộ kiểm tra hoặc thêm tệp.
+- Việc có hạn phải hiện thêm (hạn YYYY-MM-DD) sau tên.
+- Việc không có hạn phải hiển thị y nguyên như bản cũ.
+- Giữ nguyên ID, tên, trạng thái và thứ tự hiển thị.
+- Việc đã hoàn thành vẫn phải hiện hạn nếu có.
+- Lệnh done không được làm mất trường due.
+- Không thay đổi cấu trúc dữ liệu và không ghi dữ liệu khi list.
+- Không triển khai lệnh due ở bước này.
+- Giữ nguyên kết quả bước 1, không tự commit Git.
+
 Tiêu chí hoàn thành:
-- ...
+- Chạy `node todo.js add A --han 2026-12-20` rồi `node todo.js list`: việc A hiện thêm (hạn 2026-12-20).
+- Chạy `node todo.js add B` rồi `node todo.js list`: việc B không có phần hiển thị hạn.
+- Trên dữ liệu trống, chạy `node todo.js add A --han 2026-12-20`, `node todo.js done 1` và `node todo.js list`: hiện #1 [x] A (hạn 2026-12-20), trường due vẫn được giữ.
+- Chép dữ liệu mẫu cũ vào todos.json rồi chạy `node todo.js list`: ba dòng công việc giống hoàn toàn bản lưu trước khi giao agent.
 ```
+
 
 ## Bước 3
 
